@@ -21,7 +21,7 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://devkorea1m.com/og-preview.jpg" />
-    <meta name="description" content="한국 개인 개발자가 만든 안드로이드 앱 소개 사이트 — Subs Cleaner for YouTube, WeatherWake" />
+    <meta name="description" content="한국 개인 개발자가 만든 안드로이드 앱 소개 사이트 — Subs Cleaner for YouTube, WeatherWake, 한성특장 A/S 관리" />
     <link rel="canonical" href="https://devkorea1m.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,6 +144,7 @@
     }
     .app-card.ysc .app-card-visual { background: #fff6f6; }
     .app-card.ww  .app-card-visual { background: #f0f7ff; }
+    .app-card.hs  .app-card-visual { background: #eef4ff; }
 
     .app-icon {
       width: 50px; height: 50px; border-radius: 14px;
@@ -152,12 +153,14 @@
     }
     .app-card.ysc .app-icon { border: 1.5px solid #ffd0d0; }
     .app-card.ww  .app-icon { border: 1.5px solid #c8deff; }
+    .app-card.hs  .app-icon { border: 1.5px solid #b6d0ff; font-size: 15px; font-weight: 800; color: #3182f6; }
 
     .app-card-visual h2 {
       font-size: 21px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px;
     }
     .app-card.ysc h2 { color: #c41f1f; }
     .app-card.ww  h2 { color: #1a5fc8; }
+    .app-card.hs  h2 { color: #1d5fcc; }
 
     .app-card-visual p {
       font-size: 14px; color: var(--gray-600); line-height: 1.7;
@@ -174,6 +177,7 @@
     .tag-nologin { background: #e8f5e9; color: #1b5e20; }
     .tag-ad     { background: #fff0e0; color: #7a3800; }
     .tag-free   { background: #e8f5e9; color: #1b5e20; }
+    .tag-b2b    { background: #e6eeff; color: #1d4480; }
 
     .app-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -184,6 +188,7 @@
     .app-btn:hover { opacity: 0.8; }
     .app-card.ysc .app-btn { background: #FF4444; color: white; }
     .app-card.ww  .app-btn { background: #3B82F6; color: white; }
+    .app-card.hs  .app-btn { background: #3182f6; color: white; }
 
     /* Features pane */
     .app-card-features {
@@ -204,6 +209,7 @@
     }
     .app-card.ysc .feature-dot { background: #FF4444; }
     .app-card.ww  .feature-dot { background: #3B82F6; }
+    .app-card.hs  .feature-dot { background: #3182f6; }
     .feature-item strong { font-size: 13.5px; font-weight: 700; display: block; margin-bottom: 1px; }
     .feature-item span { font-size: 12.5px; color: var(--gray-600); line-height: 1.5; }
 
@@ -369,6 +375,53 @@
     </div>
   </div>
 
+  <!-- Hansung A/S -->
+  <div class="app-card hs">
+    <div class="app-card-visual">
+      <div class="app-icon">HS</div>
+      <h2>한성특장 A/S 관리</h2>
+      <p>상용차 A/S·부품판매 현장 기록을 모바일 한 화면에서. 차량 정보 등록부터 반출증 발급까지.</p>
+      <div class="app-meta">
+        <span class="app-meta-tag tag-b2b">사내 전용</span>
+        <span class="app-meta-tag tag-login">로그인 필요</span>
+      </div>
+      <a class="app-btn" href="/hansungas/">자세히 보기 →</a>
+    </div>
+    <div class="app-card-features">
+      <p class="features-title">주요 기능</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <span class="feature-dot"></span>
+          <div>
+            <strong>VIN 자동 인식</strong>
+            <span>차량 사진 한 장으로 차대번호 17자리를 Google Vision OCR로 자동 추출</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot"></span>
+          <div>
+            <strong>반출증 자동 발급</strong>
+            <span>엑셀 템플릿 기반, 상·하단 사본 2장 자동 생성 (우리 사본/고객 사본 분리)</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot"></span>
+          <div>
+            <strong>한글 부품 검색</strong>
+            <span>"에스캠", "얼라이먼트" 같은 현장 약어를 영문 품명으로 자동 매핑</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot"></span>
+          <div>
+            <strong>권한 분리</strong>
+            <span>기술자는 본인 작성 거래만, 부서장·관리자는 전체 조회·수정 가능</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <section class="philosophy" id="philosophy">
@@ -381,7 +434,7 @@
     </p>
     <div class="philosophy-stats">
       <div class="stat">
-        <div class="stat-num">2</div>
+        <div class="stat-num">3</div>
         <div class="stat-label">출시 앱</div>
       </div>
       <div class="stat">
@@ -401,6 +454,7 @@
   <div class="footer-links">
     <a href="/youtubesubcleaner/">Subs Cleaner for YouTube</a>
     <a href="/weatherwake/">WeatherWake</a>
+    <a href="/hansungas/">한성특장 A/S 관리</a>
     <a href="mailto:sangwwoo84@gmail.com">sangwwoo84@gmail.com</a>
   </div>
   <p>© 2026 Devkorea1m · Android Developer</p>
