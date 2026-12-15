@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <script>
-    (function() {
-      if (sessionStorage.getItem('lang-override') === 'ko') return;
-      var lang = navigator.language || 'ko';
-      if (!lang.startsWith('ko')) {
-        location.replace('/en/youtubesubcleaner/');
-      }
-    })();
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>구독비움 (Subvoid) - 유튜브 구독 정리</title>
@@ -104,6 +95,7 @@
       <a href="#how">사용 방법</a>
       <a href="#features">주요 기능</a>
     </div>
+    <a class="nav-back" href="/en/youtubesubcleaner/" lang="en">English</a>
     <a class="nav-back" href="/">← devkorea1m.com</a>
   </div>
 </nav>
@@ -115,6 +107,15 @@
   <div class="hero-btns">
     <a class="btn-primary" href="#how">사용 방법</a>
     <a class="btn-secondary" href="#features">기능 살펴보기</a>
+  </div>
+</section>
+
+<section class="problem" id="about">
+  <div class="section-inner">
+    <span class="section-label" aria-hidden="true"></span>
+    <h2 class="section-title">구독비움(Subvoid)은 어떤 앱인가요?</h2>
+    <p class="section-sub" style="max-width:640px; margin-left:auto; margin-right:auto;">구독비움(Subvoid)은 내 YouTube 구독 채널을 정리하는 안드로이드 앱입니다. 오래 업로드가 없는 채널을 찾아 한 번에 구독을 취소하고, 앱에서 취소한 채널을 다시 구독할 수 있습니다. 앱에서 YouTube 댓글을 작성하고 관리할 수도 있습니다.</p>
+    <p class="section-sub" style="max-width:640px; margin:0 auto;">Google 로그인은 앱 안에서만 필요합니다. 구독 목록을 불러오고, 사용자가 선택한 채널의 구독을 취소하거나 복구하고, 사용자가 요청한 댓글을 작성·삭제하기 위해 YouTube 계정 권한을 사용합니다. 자세한 내용은 <a href="/youtubesubcleaner/privacy-policy.html">개인정보처리방침</a>에서 볼 수 있습니다.</p>
   </div>
 </section>
 
@@ -160,7 +161,7 @@
       <div class="feature-card"><div class="icon">📅</div><h3>기간 필터</h3><p>비활성화 기준을 1개월부터 24개월까지 자유롭게 설정하세요.</p></div>
       <div class="feature-card"><div class="icon">🎯</div><h3>3가지 정리 모드</h3><p>오래된 업로드 순, 구독 날짜 순, 또는 직접 선택 — 필요에 맞게 골라보세요.</p></div>
       <div class="feature-card"><div class="icon">⚡</div><h3>일괄 구독 취소</h3><p>선택한 채널들을 한 번에 구독 취소해요. 짧은 광고 후 실행됩니다.</p></div>
-      <div class="feature-card"><div class="icon">↩️</div><h3>구독 복구하기</h3><p>실수로 취소한 채널도 걱정 없어요. 이 앱에서 취소한 채널을 언제든지 다시 복구할 수 있어요.<br><small>구독 해지 이력은 암호화되어 기기에 영구 보관되고, 앱 삭제 시 함께 삭제됩니다.</small></p></div>
+      <div class="feature-card"><div class="icon">↩️</div><h3>구독 복구하기</h3><p>실수로 취소한 채널도 걱정 없어요. 이 앱에서 취소한 채널을 언제든지 다시 복구할 수 있어요.<br><small>구독 해지 이력은 암호화되어 기기에 저장되고 30일마다 갱신됩니다. 갱신할 수 없는 기록과 앱 삭제 시의 모든 기록은 삭제됩니다.</small></p></div>
     </div>
   </div>
 </section>
