@@ -7,7 +7,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WeatherWake" />
   <meta property="og:title" content="WeatherWake — Weather Alarm for Rain and Snow" />
-  <meta property="og:description" content="It checks the forecast 90 minutes before your alarm and moves it 15-60 minutes earlier when rain or snow is expected. No ads, no account." />
+  <meta property="og:description" content="It checks the forecast once, 90 minutes before your alarm, and moves the alarm earlier when rain or snow is expected. No ads, no account." />
   <meta property="og:url" content="https://devkorea1m.com/en/weatherwake/" />
   <meta property="og:image" content="https://devkorea1m.com/en/weatherwake/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -16,10 +16,13 @@
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="WeatherWake — Weather Alarm for Rain and Snow" />
-  <meta name="twitter:description" content="It checks the forecast 90 minutes before your alarm and moves it 15-60 minutes earlier when rain or snow is expected. No ads, no account." />
+  <meta name="twitter:description" content="It checks the forecast once, 90 minutes before your alarm, and moves the alarm earlier when rain or snow is expected. No ads, no account." />
   <meta name="twitter:image" content="https://devkorea1m.com/en/weatherwake/og.png" />
-    <meta name="description" content="An Android alarm that checks the forecast 90 minutes ahead and rings 15-60 minutes earlier when rain or snow is expected. No ads, no sign-up." />
+    <meta name="description" content="An Android alarm that checks the forecast once, 90 minutes before your alarm, and rings earlier when rain or snow is expected. No ads, no sign-up." />
     <link rel="canonical" href="https://devkorea1m.com/en/weatherwake/" />
+    <link rel="alternate" hreflang="ko" href="https://devkorea1m.com/weatherwake/" />
+    <link rel="alternate" hreflang="en" href="https://devkorea1m.com/en/weatherwake/" />
+    <link rel="alternate" hreflang="x-default" href="https://devkorea1m.com/en/weatherwake/" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --blue: #3B82F6; --blue-light: #EFF6FF; --blue-dark: #1D4ED8; --gray-100: #f7f7f7; --gray-200: #eeeeee; --gray-300: #dddddd; --gray-600: #666666; --gray-900: #111111; --white: #ffffff; --radius: 12px; }
@@ -29,16 +32,19 @@
     nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--gray-200); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
     .nav-logo { font-size: 17px; font-weight: 700; }
     .nav-logo span { color: var(--blue); }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
     .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--gray-600); }
-    @media (max-width: 600px) { .nav-links { display: none; } }
+    @media (max-width: 600px) { nav { padding: 0 1rem; } .nav-links { display: none; } .nav-right { gap: 10px; } .nav-back { font-size: 12px; } }
     .nav-links a:hover { color: var(--gray-900); }
+    .nav-lang { font-size: 13px; font-weight: 600; color: var(--gray-600); border: 1px solid var(--gray-300); border-radius: 99px; padding: 3px 10px; line-height: 1.4; }
+    .nav-lang:hover { color: var(--gray-900); border-color: var(--gray-900); }
     .nav-back { font-size: 13px; color: var(--gray-600); }
     .nav-back:hover { color: var(--gray-900); }
     .hero { text-align: center; padding: 72px 24px 56px; }
     .hero-badge { display: inline-block; background: var(--blue-light); color: var(--blue); font-size: 13px; font-weight: 600; padding: 4px 14px; border-radius: 99px; margin-bottom: 20px; }
     .hero h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; letter-spacing: -1px; line-height: 1.2; margin-bottom: 16px; }
     .hero h1 span { color: var(--blue); }
-    .hero p { font-size: 16px; color: var(--gray-600); max-width: 480px; margin: 0 auto 32px; }
+    .hero p { font-size: 16px; color: var(--gray-600); max-width: 580px; margin: 0 auto 32px; }
     .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn-primary { background: var(--blue); color: var(--white); padding: 12px 24px; border-radius: 99px; font-size: 15px; font-weight: 600; transition: opacity 0.2s; }
     .btn-primary:hover { opacity: 0.85; }
@@ -57,10 +63,10 @@
     .problem-card p { font-size: 14px; color: var(--gray-600); line-height: 1.5; }
     .how { background: var(--gray-100); }
     .steps { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
-    .step { text-align: center; width: 160px; }
+    .step { text-align: center; width: 170px; }
     .step-num { width: 40px; height: 40px; background: var(--blue); color: var(--white); border-radius: 50%; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
     .step h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-    .step p { font-size: 13px; color: var(--gray-600); line-height: 1.4; }
+    .step p { font-size: 13px; color: var(--gray-600); line-height: 1.45; }
     .step-arrow { font-size: 20px; color: var(--gray-300); margin-top: -24px; }
     @media (max-width: 640px) { .step-arrow { display: none; } }
     .features { background: var(--white); }
@@ -68,12 +74,21 @@
     .feature-card { background: var(--gray-100); border-radius: var(--radius); padding: 24px; }
     .feature-card .icon { font-size: 24px; margin-bottom: 10px; }
     .feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-    .feature-card p { font-size: 13.5px; color: var(--gray-600); line-height: 1.5; }
+    .feature-card p { font-size: 13.5px; color: var(--gray-600); line-height: 1.55; }
     .safety { background: var(--gray-100); }
-    .safety-list { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .safety-list { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .safety-item { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; }
     .safety-item .check { color: var(--blue); font-weight: 700; flex-shrink: 0; font-size: 16px; }
-    .cta { background: var(--white); text-align: center; }
+    .faq { background: var(--white); }
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--gray-100); border-radius: var(--radius); padding: 0 20px; }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 16px 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; color: var(--blue); font-size: 20px; font-weight: 600; line-height: 1; flex-shrink: 0; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { font-size: 14px; color: var(--gray-600); line-height: 1.65; padding: 0 0 18px; }
+    .faq-item p a { color: var(--blue); text-decoration: underline; }
+    .cta { background: var(--gray-100); text-align: center; }
     .cta h2 { font-size: clamp(22px, 4vw, 30px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
     .cta p { color: var(--gray-600); font-size: 15px; margin-bottom: 28px; }
     footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--gray-200); background: var(--white); font-size: 14px; color: var(--gray-600); }
@@ -85,32 +100,34 @@
 <body>
 <nav>
   <span class="nav-logo">Weather<span>Wake</span></span>
-  <div style="display:flex; align-items:center; gap:24px;">
+  <div class="nav-right">
     <div class="nav-links">
-      <a href="#how">How to Use</a>
+      <a href="#how">How It Works</a>
       <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
     </div>
+    <a class="nav-lang" href="/weatherwake/" hreflang="ko" onclick="sessionStorage.setItem('lang-override','ko')">한국어</a>
     <a class="nav-back" href="/en/">&larr; devkorea1m.com</a>
   </div>
 </nav>
 <section class="hero">
-  <span class="hero-badge">Android App &middot; Free</span>
-  <h1>On Rainy Days,<br><span>Your Alarm Moves First</span></h1>
-  <p>Rings 15-60 minutes earlier when rain or snow is forecast.<br>On clear days the alarm stays where you set it.</p>
+  <span class="hero-badge">Android App &middot; Free &middot; No ads</span>
+  <h1>When Rain or Snow Is Coming,<br><span>Your Alarm Rings Earlier</span></h1>
+  <p>I kept getting caught by forecast changes overnight, so I built an alarm that checks the forecast for me before I wake up. It checks once, 90 minutes before your alarm, and rings earlier only when rain or snow is expected.</p>
   <div class="hero-btns">
     <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.devkorea1m.weatherwake" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
-    <a class="btn-secondary" href="#how">How to Use</a>
+    <a class="btn-secondary" href="#how">How It Works</a>
   </div>
 </section>
 <section class="problem">
   <div class="section-inner">
     <span class="section-label" aria-hidden="true"></span>
     <h2 class="section-title">Sound Familiar?</h2>
-    <p class="section-sub">Ever been caught off guard by the weather and rushed out the door in the morning?</p>
+    <p class="section-sub">It was clear when you went to bed. Then you woke up to rain.</p>
     <div class="problem-grid">
-      <div class="problem-card"><div class="emoji">&#127783;&#65039;</div><h3>Surprise Rain</h3><p>You wake up to rain and don't have enough time to get ready, rushing to leave</p></div>
-      <div class="problem-card"><div class="emoji">&#10052;&#65039;</div><h3>Late Because of Snow</h3><p>Not expecting snow to slow down traffic, you prep as usual &mdash; and end up late</p></div>
-      <div class="problem-card"><div class="emoji">&#128241;</div><h3>Checking Weather Every Night</h3><p>Opening the weather app before bed and manually adjusting your alarm is a daily chore</p></div>
+      <div class="problem-card"><div class="emoji">&#127783;&#65039;</div><h3>Surprise Rain</h3><p>You wake up to rain and rush out the door with no time to spare</p></div>
+      <div class="problem-card"><div class="emoji">&#10052;&#65039;</div><h3>Late on a Snowy Day</h3><p>Snow slows traffic, and you left at the usual time</p></div>
+      <div class="problem-card"><div class="emoji">&#128241;</div><h3>Checking the Weather Every Night</h3><p>Opening a weather app before bed and moving your alarm by hand</p></div>
     </div>
   </div>
 </section>
@@ -118,15 +135,15 @@
   <div class="section-inner">
     <span class="section-label" aria-hidden="true"></span>
     <h2 class="section-title">How It Works</h2>
-    <p class="section-sub">Set it once. Your alarm adapts to the weather automatically.</p>
+    <p class="section-sub">Set one alarm. The app handles the weather.</p>
     <div class="steps">
-      <div class="step"><div class="step-num">1</div><h3>Set Alarm</h3><p>Pick your wake-up time and enable weather linking</p></div>
+      <div class="step"><div class="step-num">1</div><h3>Set Your Alarm</h3><p>Pick a time and days, and turn on weather linking</p></div>
       <div class="step-arrow">&rarr;</div>
-      <div class="step"><div class="step-num">2</div><h3>Weather Check</h3><p>90 minutes before alarm time, the app automatically checks the weather</p></div>
+      <div class="step"><div class="step-num">2</div><h3>One Check</h3><p>Exactly 90 minutes before your alarm, the app checks the forecast once</p></div>
       <div class="step-arrow">&rarr;</div>
-      <div class="step"><div class="step-num">3</div><h3>Alarm Shifts</h3><p>If rain or snow is forecast, the alarm moves earlier by your chosen amount</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Alarm Moves</h3><p>If rain or snow is forecast, the alarm moves earlier by 15, 30, 45, or 60 minutes</p></div>
       <div class="step-arrow">&rarr;</div>
-      <div class="step"><div class="step-num">4</div><h3>Leave Relaxed</h3><p>You get a notification that your alarm shifted, and head out with plenty of time</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Quiet Result</h3><p>A silent notification shows what happened. Clear forecast? The alarm stays as set</p></div>
     </div>
   </div>
 </section>
@@ -134,34 +151,65 @@
   <div class="section-inner">
     <span class="section-label" aria-hidden="true"></span>
     <h2 class="section-title">Key Features</h2>
-    <p class="section-sub">Everything you need for a smarter morning.</p>
+    <p class="section-sub">Only what the app actually does.</p>
     <div class="features-grid">
-      <div class="feature-card"><div class="icon">&#127782;&#65039;</div><h3>Weather-Linked Alarm</h3><p>When rain or snow is forecast, your alarm automatically moves earlier to give you a relaxed morning.</p></div>
-      <div class="feature-card"><div class="icon">&#9200;</div><h3>Custom Lead Time</h3><p>Set exactly how many minutes to advance for rain vs. snow &mdash; fully customisable per condition.</p></div>
-      <div class="feature-card"><div class="icon">&#128205;</div><h3>Location-Based Weather</h3><p>Uses your current location or a location you specify to get accurate local weather data.</p></div>
-      <div class="feature-card"><div class="icon">&#128257;</div><h3>Recurring Alarms</h3><p>Supports day-of-week repeat. Set your weekday alarm once and it runs every week automatically.</p></div>
-      <div class="feature-card"><div class="icon">&#128276;</div><h3>Shift Notification</h3><p>When your alarm moves, you get a notification showing how many minutes it shifted and why.</p></div>
-      <div class="feature-card"><div class="icon">&#128274;</div><h3>No Login Required</h3><p>No Google account or sign-up needed &mdash; just install and go. All data stays on your device.</p></div>
+      <div class="feature-card"><div class="icon">&#127782;&#65039;</div><h3>Earlier for Rain or Snow</h3><p>If rain or snow is forecast, the alarm moves earlier by the amount you chose. On clear days it rings at your normal time.</p></div>
+      <div class="feature-card"><div class="icon">&#9200;</div><h3>Rain and Snow, Set Separately</h3><p>Choose how many minutes early for rain and for snow (15, 30, 45, or 60), and pick how sensitive the detection should be &mdash; four levels, from very sensitive to low.</p></div>
+      <div class="feature-card"><div class="icon">&#128267;</div><h3>One Check, 90 Minutes Ahead</h3><p>It doesn't watch the weather all day. One forecast check, 90 minutes before your alarm, is all it does.</p></div>
+      <div class="feature-card"><div class="icon">&#128221;</div><h3>Paper Design, 3 Screen Colors</h3><p>A paper background with thin hand-drawn lines. Pick Orange Line, Pencil, or Dark from the menu.</p></div>
+      <div class="feature-card"><div class="icon">&#128276;</div><h3>Silent Check Notification</h3><p>After each check, a silent notification and the alarm card show whether the alarm moved, and why.</p></div>
+      <div class="feature-card"><div class="icon">&#128205;</div><h3>Works with Your Location</h3><p>Uses your approximate location or a city you pick from the list. Korea: KMA + OpenWeatherMap cross-check. US: NWS + OpenWeatherMap. Everywhere else: OpenWeatherMap.</p></div>
     </div>
   </div>
 </section>
 <section class="safety">
   <div class="section-inner">
     <span class="section-label" aria-hidden="true"></span>
-    <h2 class="section-title">Your Privacy Matters</h2>
-    <p class="section-sub">We take your personal data and device security seriously.</p>
+    <h2 class="section-title">No Ads. No Account. No Tracking.</h2>
+    <p class="section-sub">Free to use, with nothing to sign up for.</p>
     <div class="safety-list">
-      <div class="safety-item"><span class="check">&#10003;</span><span>No login required. Use the app immediately without any account or verification.</span></div>
-      <div class="safety-item"><span class="check">&#10003;</span><span>No data stored on external servers. Alarm settings are kept on your device only.</span></div>
-      <div class="safety-item"><span class="check">&#10003;</span><span>Location is used only for weather lookup. Location data is not retained after the OpenWeatherMap API call.</span></div>
-      <div class="safety-item"><span class="check">&#10003;</span><span>All data is deleted immediately when you uninstall the app. No account deletion needed.</span></div>
+      <div class="safety-item"><span class="check">&#10003;</span><span>No sign-up and no login. We don't ask for your name, email, or phone number.</span></div>
+      <div class="safety-item"><span class="check">&#10003;</span><span>No ads, no analytics SDKs, and no in-app purchases.</span></div>
+      <div class="safety-item"><span class="check">&#10003;</span><span>Alarm settings and the last check result stay on your phone.</span></div>
+      <div class="safety-item"><span class="check">&#10003;</span><span>Location is used only to look up the weather. The app asks for approximate location only and keeps no location history &mdash; just the one place you set last.</span></div>
+      <div class="safety-item"><span class="check">&#10003;</span><span>When it checks the forecast, coordinates go to the weather provider (KMA, US NWS, or OpenWeatherMap). Nothing else leaves your phone.</span></div>
+      <div class="safety-item"><span class="check">&#10003;</span><span>Uninstalling the app deletes everything with it.</span></div>
+    </div>
+  </div>
+</section>
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <span class="section-label" aria-hidden="true"></span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Something else? <a href="mailto:sangwwoo84@gmail.com" style="color: var(--blue); text-decoration: underline;">Send me an email</a>.</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>How does it check the weather without draining the battery?</summary>
+        <p>It doesn't keep an eye on the weather. Android wakes the app once, 90 minutes before your alarm, and it fetches a short-term forecast for your alarm time &mdash; a single check per alarm. It doesn't track your location or poll the weather in between. If the request fails, it retries every 10 minutes; until then your alarm still rings at the original time. The check needs an internet connection, but the alarm itself rings offline.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it require a login? Are there ads?</summary>
+        <p>No to both. There is no account, no sign-up, no ads, no analytics, and no in-app purchases. The app is free.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What weather conditions trigger an earlier alarm?</summary>
+        <p>Only rain and snow. If the forecast is clear or cloudy, the alarm stays at the time you set. You can set the lead time for rain and for snow separately (15, 30, 45, or 60 minutes), and choose how readily light rain or snow should trigger the move &mdash; four sensitivity levels, from very sensitive to low.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which languages and regions are supported?</summary>
+        <p>The app's interface is in Korean and English. Weather works anywhere through OpenWeatherMap; in Korea the forecast is cross-checked with the Korea Meteorological Administration (KMA), and in the US with the National Weather Service (NWS). You can use your approximate location or pick a city from the list: Korean cities and counties, US states and cities, and major cities in the UK and Australia.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What about privacy and permissions?</summary>
+        <p>The app asks for approximate location (for weather lookups only &mdash; you can skip it and pick a city instead), notifications, and exact alarm permission so the alarm rings on time. Alarm settings and the last check result are stored on your phone only and are deleted when you uninstall the app. See the <a href="/weatherwake/privacy-policy.html">Privacy Policy</a> for details.</p>
+      </details>
     </div>
   </div>
 </section>
 <section class="cta">
   <div class="section-inner">
-    <h2>Wake Up Smarter Starting Tonight</h2>
-    <p>Completely free. No login required.</p>
+    <h2>Let Your Alarm Handle the Weather</h2>
+    <p>Free to use. No login, no ads.</p>
     <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.devkorea1m.weatherwake" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
   </div>
 </section>
@@ -170,6 +218,7 @@
     <a href="/weatherwake/privacy-policy.html">Privacy Policy</a>
     <a href="/weatherwake/terms-of-service.html">Terms of Service</a>
     <a href="mailto:sangwwoo84@gmail.com">Contact</a>
+    <a href="/weatherwake/" onclick="sessionStorage.setItem('lang-override','ko')">한국어</a>
     <a href="/en/">&larr; devkorea1m.com</a>
   </div>
   <p>&copy; 2026 WeatherWake &nbsp;&middot;&nbsp; Developer: Devkorea1m</p>
