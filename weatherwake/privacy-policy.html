@@ -59,7 +59,7 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card-header"><div class="card-num">1</div><h2>개요</h2></div>
 <div class="card-body">
 <p>WeatherWake(이하 "앱")는 날씨 정보를 기반으로 알람 시각을 자동 조정하는 Android 알람 앱입니다. 본 개인정보처리방침은 앱이 수집·이용·보관하는 정보를 설명합니다.</p>
-<p>최종 업데이트: 2026년 12월 27일 · 앱명: WeatherWake · 개발자: Devkorea1m · 버전: v1.2.10</p>
+<p>최종 업데이트: 2026년 12월 29일 · 앱명: WeatherWake · 개발자: Devkorea1m · 버전: v1.2.12</p>
 </div>
 </div>
 
@@ -69,7 +69,7 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <p>앱은 다음 정보를 수집합니다:</p>
 <ul>
 <li>위치 정보 (대략적 위치 또는 사용자가 직접 설정한 위치) — 날씨 조회 목적</li>
-<li>알람 설정 데이터 (시각, 요일, 날씨 연동 설정, 선행 시간) — 기기 내부에만 저장</li>
+<li>알람 설정 데이터 (시각, 요일, 날씨 연동 설정, 선행 시간) — 기기 내부에 저장</li>
 </ul>
 </div>
 </div>
@@ -101,10 +101,10 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card">
 <div class="card-header"><div class="card-num">5</div><h2>정보 저장 및 보안</h2></div>
 <div class="card-body">
-<p>알람 설정 데이터는 사용자의 기기 내에만 저장되며, 외부 서버로 전송되거나 저장되지 않습니다.</p>
-<p>위치 정보는 앱 화면에 현재 날씨를 보여 줄 때와 알람 시각 약 90분 전에 예보를 확인할 때 날씨 API 호출에만 사용됩니다. 마지막으로 설정한 위치 한 곳은 기기 안에 저장되며, 이동 경로는 기록하지 않습니다.</p>
-<p>알람마다 마지막 날씨 확인 결과(확인 시각, 비·눈 여부, 앞당긴 시간)가 기기 안에 저장됩니다. 외부로 전송되지 않습니다.</p>
-<p>앱 삭제 시 모든 저장 데이터가 즉시 삭제됩니다.</p>
+<p>알람 설정 데이터는 사용자의 기기 내에 저장되며, 개발자의 서버로 전송되지 않습니다. 휴대폰의 Android 자동 백업이 켜져 있으면 알람 설정과 저장된 위치가 사용자의 Google 계정에 백업될 수 있습니다.</p>
+<p>위치 정보는 앱 화면에 현재 날씨를 보여 줄 때, 지역을 정할 때, 알람 시각 약 90분 전에 예보를 확인할 때 날씨 API 호출에만 사용됩니다. 마지막으로 설정한 위치 한 곳(자동 감지한 위치 포함)은 기기 안에 저장되며, 이동 경로는 기록하지 않습니다.</p>
+<p>알람마다 마지막 날씨 확인 결과(확인 시각, 비·눈 여부, 앞당긴 시간)가 기기 안에 저장됩니다. 개발자의 서버로 전송되지 않습니다.</p>
+<p>앱 삭제 시 기기에 저장된 데이터가 즉시 삭제됩니다.</p>
 </div>
 </div>
 
@@ -112,12 +112,13 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card-header"><div class="card-num">6</div><h2>제3자 서비스</h2></div>
 <div class="card-body">
 <p>앱은 알람 시각 90분 전에 아래 날씨 공급자의 <strong>단기 예보</strong>를 조회하고(실패하면 다시 시도), 교차 검증하여 알람 앞당김 여부를 결정합니다. 한국·미국 지역에서는 두 공급자를 동시에 조회하며, 둘 중 하나라도 비·눈을 감지하면 알람을 앞당깁니다.</p>
+<p>어느 나라인지는 앱 안의 국경 자료로 기기 안에서 가립니다. 국경 근처에서는 이웃한 나라의 공급자에도 함께 조회하므로 두 곳 모두에 위치 좌표가 전송될 수 있습니다.</p>
 <table>
 <thead><tr><th>서비스</th><th>제공사</th><th>전송 정보</th><th>적용 조건</th></tr></thead>
 <tbody>
 <tr><td>OpenWeatherMap API</td><td>OpenWeather Ltd.</td><td>위도·경도 좌표</td><td>모든 지역 (항상 호출)</td></tr>
-<tr><td>초단기예보 API</td><td>기상청 공공데이터포털</td><td>격자 좌표 nx·ny</td><td>한국 지역 — OWM과 교차 검증</td></tr>
-<tr><td>Points / Forecast API</td><td>US National Weather Service</td><td>위도·경도, User-Agent 헤더</td><td>미국 지역 — OWM과 교차 검증</td></tr>
+<tr><td>초단기예보 API</td><td>기상청 공공데이터포털</td><td>격자 좌표 nx·ny</td><td>한국 지역과 국경 근처 — OWM과 교차 검증</td></tr>
+<tr><td>Points / Forecast API</td><td>US National Weather Service</td><td>위도·경도, User-Agent 헤더</td><td>미국 지역과 국경 근처 — OWM과 교차 검증</td></tr>
 </tbody>
 </table>
 <p style="margin-top:12px; font-size:13px;">
@@ -133,7 +134,7 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card">
 <div class="card-header"><div class="card-num">7</div><h2>위치 정보 권한</h2></div>
 <div class="card-body">
-<p>앱은 날씨 조회를 위해 기기의 <strong>대략적 위치</strong> 접근 권한을 요청합니다. 위치 정보는 앱 화면에 현재 날씨를 보여 줄 때와 알람 시각 약 90분 전에 예보를 확인할 때만 날씨 API로 전달되며, 그 외 목적으로 사용되지 않습니다.</p>
+<p>앱은 날씨 조회를 위해 기기의 <strong>대략적 위치</strong> 접근 권한을 요청합니다. 위치 정보는 앱 화면에 현재 날씨를 보여 줄 때, 지역을 정할 때, 알람 시각 약 90분 전에 예보를 확인할 때만 날씨 API로 전달되며, 그 외 목적으로 사용되지 않습니다.</p>
 <p>한국 지역에서는 위경도를 5km 해상도 격자 좌표(nx·ny)로 변환하여 기상청에 전송하므로, 정확한 위치가 아닌 대략적 지역만 노출됩니다.</p>
 <p>위치 권한을 허용하지 않을 경우, 수동으로 위치를 직접 설정하여 앱을 사용할 수 있습니다.</p>
 </div>
@@ -144,7 +145,7 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card-body">
 <ul>
 <li>Android 설정에서 앱의 위치 권한을 언제든지 취소할 수 있습니다.</li>
-<li>앱 삭제 시 모든 저장 데이터가 즉시 삭제됩니다.</li>
+<li>앱 삭제 시 기기에 저장된 데이터가 즉시 삭제됩니다.</li>
 <li>개인정보 및 데이터 관련 문의: <a href="mailto:sangwwoo84@gmail.com">sangwwoo84@gmail.com</a></li>
 </ul>
 </div>
@@ -171,7 +172,7 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card-header"><div class="card-num">1</div><h2>Overview</h2></div>
 <div class="card-body">
 <p>WeatherWake ("the App") is an Android alarm app that automatically adjusts alarm times based on weather conditions. This Privacy Policy explains what information the App collects, uses, and stores.</p>
-<p>Last updated: December 27, 2026 · App: WeatherWake · Developer: Devkorea1m · Version: v1.2.10</p>
+<p>Last updated: December 29, 2026 · App: WeatherWake · Developer: Devkorea1m · Version: v1.2.12</p>
 </div>
 </div>
 
@@ -180,7 +181,7 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card-body">
 <ul>
 <li>Location data (approximate location or manually set location) — used solely for weather lookup</li>
-<li>Alarm settings (time, repeat days, weather trigger options, advance minutes) — stored on device only</li>
+<li>Alarm settings (time, repeat days, weather trigger options, advance minutes) — stored on the device</li>
 </ul>
 </div>
 </div>
@@ -212,10 +213,10 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card">
 <div class="card-header"><div class="card-num">5</div><h2>Data storage and security</h2></div>
 <div class="card-body">
-<p>All alarm settings are stored only on the user's device and are never transmitted to or stored on external servers.</p>
-<p>Location data is passed to weather APIs only when the App shows the current weather and when it checks the forecast about 90 minutes before an alarm. The one location set last is saved on the device; no movement history is kept.</p>
-<p>The result of the last weather check for each alarm (time checked, rain or snow, minutes moved) is saved on the device and is never transmitted.</p>
-<p>Uninstalling the App immediately deletes all stored data.</p>
+<p>Alarm settings are stored on the user's device and are never sent to the developer's servers. If Android's automatic backup is turned on, alarm settings and the saved location may be backed up to the user's own Google account.</p>
+<p>Location data is passed to weather APIs only when the App shows the current weather, when you set your location, and when it checks the forecast about 90 minutes before an alarm. The one location set last (including an automatically detected one) is saved on the device; no movement history is kept.</p>
+<p>The result of the last weather check for each alarm (time checked, rain or snow, minutes moved) is saved on the device and is never sent to the developer's servers.</p>
+<p>Uninstalling the App immediately deletes all data stored on the device.</p>
 </div>
 </div>
 
@@ -223,12 +224,13 @@ footer { text-align: center; padding: 28px 24px; border-top: 1px solid var(--gra
 <div class="card-header"><div class="card-num">6</div><h2>Third-party services</h2></div>
 <div class="card-body">
 <p>The App queries the <strong>short-term forecast</strong> from each weather provider 90 minutes before a scheduled alarm (retrying if a request fails) and cross-validates the results to decide whether to advance the alarm. In Korea and the US, two providers are queried simultaneously — if either detects rain or snow, the alarm is advanced.</p>
+<p>The App works out the country on the device, using border data included in the App. Near a border it also queries the neighboring country's provider, so location coordinates may be sent to both.</p>
 <table>
 <thead><tr><th>Service</th><th>Provider</th><th>Data transmitted</th><th>When used</th></tr></thead>
 <tbody>
 <tr><td>OpenWeatherMap API</td><td>OpenWeather Ltd.</td><td>Latitude, longitude</td><td>All regions (always)</td></tr>
-<tr><td>Short-term Forecast API</td><td>Korea Meteorological Administration (data.go.kr)</td><td>Grid coordinates (nx, ny)</td><td>Korea region — cross-validated with OWM</td></tr>
-<tr><td>Points / Forecast API</td><td>US National Weather Service</td><td>Latitude, longitude, User-Agent header</td><td>US region — cross-validated with OWM</td></tr>
+<tr><td>Short-term Forecast API</td><td>Korea Meteorological Administration (data.go.kr)</td><td>Grid coordinates (nx, ny)</td><td>Korea and near its border — cross-validated with OWM</td></tr>
+<tr><td>Points / Forecast API</td><td>US National Weather Service</td><td>Latitude, longitude, User-Agent header</td><td>US and near its border — cross-validated with OWM</td></tr>
 </tbody>
 </table>
 <p style="margin-top:12px; font-size:13px;">
@@ -244,7 +246,7 @@ Provider privacy policies:<br>
 <div class="card">
 <div class="card-header"><div class="card-num">7</div><h2>Location permission</h2></div>
 <div class="card-body">
-<p>The App requests access to your device's <strong>approximate location</strong> in order to look up local weather. Location data is transmitted to weather APIs only when the App shows the current weather and when it checks the forecast about 90 minutes before an alarm, and is not used for any other purpose.</p>
+<p>The App requests access to your device's <strong>approximate location</strong> in order to look up local weather. Location data is transmitted to weather APIs only when the App shows the current weather, when you set your location, and when it checks the forecast about 90 minutes before an alarm, and is not used for any other purpose.</p>
 <p>For users in Korea, latitude and longitude are converted into 5 km resolution grid coordinates (nx, ny) before being sent to the Korea Meteorological Administration, so only an approximate area — not a precise position — is exposed.</p>
 <p>If you prefer not to grant location permission, you can manually enter a location in the App's settings.</p>
 </div>
@@ -255,7 +257,7 @@ Provider privacy policies:<br>
 <div class="card-body">
 <ul>
 <li>You may revoke location permission at any time in Android Settings.</li>
-<li>Uninstalling the App immediately deletes all stored data.</li>
+<li>Uninstalling the App immediately deletes all data stored on the device.</li>
 <li>For data or privacy inquiries: <a href="mailto:sangwwoo84@gmail.com">sangwwoo84@gmail.com</a></li>
 </ul>
 </div>
